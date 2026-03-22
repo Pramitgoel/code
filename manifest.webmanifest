@@ -1,0 +1,9 @@
+{
+  "name": "Meal Macro Lens",
+  "short_name": "Macro Lens",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff5ea",
+  "theme_color": "#fff5ea",
+  "description": "Estimate food calories and macros from a meal photo and one-sentence description."
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Macro Lens</title>
+    <meta name="theme-color" content="#fff5ea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Standalone nutrition estimator</p>
+                <h1>Upload a food photo, write one sentence, get calories and macros.</h1>
+                <p class="lede">This is a clean front-end prototype for your separate project. It uses an OpenAI model to estimate calories, protein, carbs, fat, fiber, and sugar from the image plus your description.</p>
+
+                <div class="feature-strip">
+                    <article>
+                        <strong>Input</strong>
+                        <span>Photo of the meal</span>
+                    </article>
+                    <article>
+                        <strong>Context</strong>
+                        <span>One-sentence description</span>
+                    </article>
+                    <article>
+                        <strong>Output</strong>
+                        <span>Calories and macros</span>
+                    </article>
+                </div>
+            </div>
+
+            <div class="intake-card">
+                <form id="meal-form" class="intake-form">
+                    <div class="server-note">
+                        <strong>Server-backed mode</strong>
+                        <span>The OpenAI API key stays on the server. Users do not enter it here.</span>
+                    </div>
+
+                    <label class="field">
+                        <span>Food photo</span>
+                        <input id="meal-image" type="file" accept="image/*" capture="environment" required>
+                    </label>
+
+                    <label class="field">
+                        <span>Describe the food in one sentence</span>
+                        <textarea id="meal-text" rows="4" placeholder="Example: This is grilled chicken with rice, sauteed vegetables, and a small cup of yogurt." required></textarea>
+                    </label>
+
+                    <button id="submit-button" type="submit">Estimate nutrition</button>
+                    <p class="mobile-note">On mobile, tapping the photo field can open your camera directly.</p>
+                </form>
+
+                <aside class="preview-card">
+                    <div class="preview-head">
+                        <h2>Preview</h2>
+                        <span id="file-name">No image selected</span>
+                    </div>
+                    <div class="preview-frame">
+                        <img id="preview-image" alt="Meal preview" hidden>
+                        <div id="preview-empty" class="preview-empty">Your food photo will appear here.</div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div id="status" class="status-card">Waiting for a photo and description. Start the server before using the app.</div>
+
+            <section id="result" class="result-card" hidden>
+                <div class="result-head">
+                    <div>
+                        <p class="eyebrow">Nutrition estimate</p>
+                        <h2 id="meal-name">Meal</h2>
+                        <p id="meal-summary" class="summary"></p>
+                    </div>
+                    <div class="confidence-pill">
+                        <span>Confidence</span>
+                        <strong id="confidence">Medium</strong>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <article class="metric primary">
+                        <span>Calories</span>
+                        <strong id="calories">0</strong>
+                        <small>kcal</small>
+                    </article>
+                    <article class="metric">
+                        <span>Protein</span>
+                        <strong id="protein">0g</strong>
+                    </article>
+                    <article class="metric">
+                        <span>Carbs</span>
+                        <strong id="carbs">0g</strong>
+                    </article>
+                    <article class="metric">
+                        <span>Fat</span>
+                        <strong id="fat">0g</strong>
+                    </article>
+                    <article class="metric">
+                        <span>Fiber</span>
+                        <strong id="fiber">0g</strong>
+                    </article>
+                    <article class="metric">
+                        <span>Sugar</span>
+                        <strong id="sugar">0g</strong>
+                    </article>
+                </div>
+
+                <div class="detail-grid">
+                    <article class="detail-card">
+                        <h3>Serving assumption</h3>
+                        <p id="serving"></p>
+                    </article>
+                    <article class="detail-card">
+                        <h3>Notes</h3>
+                        <ul id="notes"></ul>
+                    </article>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
